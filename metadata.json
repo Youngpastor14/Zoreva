@@ -1,0 +1,6 @@
+{
+  "name": "ZOREVA",
+  "description": "Old favourite. New fizz. ZOREVA is a sparkling zobo (hibiscus) drink crafted for Nigeria. Join the launch list for our first cold drop.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

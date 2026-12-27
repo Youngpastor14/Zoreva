@@ -1,0 +1,149 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Fraunces", Georgia, "Times New Roman", serif;
+  --font-sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+
+  --color-hibiscus: #7a0e2e;
+  --color-crimson: #d7193f;
+  --color-cream: #fff4e6;
+  --color-ginger: #f2a93b;
+  --color-ink: #1a0a0f;
+}
+
+:root {
+  --z-deep: #7a0e2e;
+  --z-accent: #d7193f;
+  --z-gold: #f2a93b;
+  --z-cream: #fff4e6;
+  --z-ink: #1a0a0f;
+  --z-surface: #5b0922;
+  --z-on-accent: #fff4e6;
+  --z-can-glow: #d7193f;
+  --z-transition: 650ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+html {
+  scroll-behavior: smooth;
+  background-color: var(--z-cream);
+  color: var(--z-ink);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow-x: clip;
+}
+
+body {
+  background-color: var(--z-cream);
+  color: var(--z-ink);
+  overflow-x: clip;
+  margin: 0;
+}
+
+.font-display {
+  font-family: var(--font-display);
+  font-variation-settings: "SOFT" 45, "WONK" 0;
+}
+
+.font-display-expressive {
+  font-family: var(--font-display);
+  font-variation-settings: "SOFT" 70, "WONK" 1;
+}
+
+/* Smooth theme colour transitions when flavour changes */
+.theme-bg-deep {
+  background-color: var(--z-deep);
+  transition: background-color var(--z-transition), color var(--z-transition);
+}
+
+.theme-bg-surface {
+  background-color: var(--z-surface);
+  transition: background-color var(--z-transition), color var(--z-transition);
+}
+
+.theme-bg-accent {
+  background-color: var(--z-accent);
+  color: var(--z-on-accent);
+  transition: background-color var(--z-transition), color var(--z-transition);
+}
+
+.theme-text-deep {
+  color: var(--z-deep);
+  transition: color var(--z-transition);
+}
+
+.theme-text-accent {
+  color: var(--z-accent);
+  transition: color var(--z-transition);
+}
+
+.theme-border-deep {
+  border-color: var(--z-deep);
+  transition: border-color var(--z-transition);
+}
+
+/* Subtle editorial paper grain overlay — compositor friendly */
+.grain-overlay {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 60;
+  opacity: 0.045;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 240 240' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.88' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  background-size: 220px 220px;
+}
+
+/* Accessible focus rings */
+:focus-visible {
+  outline: 2px solid var(--z-gold);
+  outline-offset: 3px;
+}
+
+/* Prevent orphaned trailing words on display headlines */
+.text-balance {
+  text-wrap: balance;
+}
+
+/* Hairline editorial underline animation for nav links */
+.nav-link {
+  position: relative;
+}
+
+.nav-link::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -4px;
+  height: 1.5px;
+  background-color: currentColor;
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform 240ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.nav-link:hover::after,
+.nav-link:focus-visible::after {
+  transform: scaleX(1);
+}
+
+/* Selection colour */
+::selection {
+  background-color: var(--z-gold);
+  color: #1a0a0f;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .theme-bg-deep,
+  .theme-bg-surface,
+  .theme-bg-accent,
+  .theme-text-deep,
+  .theme-text-accent,
+  .theme-border-deep {
+    transition-duration: 0.01ms !important;
+  }
+}
