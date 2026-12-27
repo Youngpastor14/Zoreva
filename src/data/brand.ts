@@ -169,6 +169,8 @@ export interface IngredientItem {
   role: string;
   description: string;
   accentColor: string;
+  imageUrl: string;
+  imageAlt: string;
 }
 
 export const INGREDIENTS: IngredientItem[] = [
@@ -181,6 +183,8 @@ export const INGREDIENTS: IngredientItem[] = [
     description:
       'Sun-dried crimson calyces bring that unmistakable jewel-red pour and a sharp, berry-like bite that keeps every sip lively.',
     accentColor: '#D7193F',
+    imageUrl: '/src/assets/images/ingredient_hibiscus_1798360282534.jpg',
+    imageAlt: 'Sun-dried deep crimson hibiscus calyces piled on warm cream linen in directional sunlight',
   },
   {
     id: 'ginger',
@@ -191,6 +195,8 @@ export const INGREDIENTS: IngredientItem[] = [
     description:
       'Fresh ginger root gives ZOREVA its backbone — a clean peppery tingle that wakes up the hibiscus without taking over the whole glass.',
     accentColor: '#9E5808',
+    imageUrl: '/src/assets/images/ingredient_ginger_1798360282941.jpg',
+    imageAlt: 'Fresh organic ginger root and glistening sliced ginger coins on dark stone with deep crimson backdrop',
   },
   {
     id: 'pineapple',
@@ -201,6 +207,8 @@ export const INGREDIENTS: IngredientItem[] = [
     description:
       'Ripe pineapple softens the sharp edge of the petals with natural tropical aroma, turning a deep brew into an effortless cold drink.',
     accentColor: '#204533',
+    imageUrl: '/src/assets/images/ingredient_pineapple_1798360283672.jpg',
+    imageAlt: 'Ripe golden pineapple wedges with green crown leaves on warm cream stone in sunlight',
   },
   {
     id: 'cloves',
@@ -211,6 +219,8 @@ export const INGREDIENTS: IngredientItem[] = [
     description:
       'Whole flower buds steeped lightly for that unmistakable warm spice on the nose — the tiny detail that makes it taste like home.',
     accentColor: '#7A0E2E',
+    imageUrl: '/src/assets/images/ingredient_cloves_1798360284479.jpg',
+    imageAlt: 'Whole dried dark mahogany cloves scattered on handmade cream ceramic plate',
   },
 ];
 
@@ -222,6 +232,8 @@ export interface MomentItem {
   bg: string;
   ink: string;
   accent: string;
+  imageUrl?: string;
+  imageAlt?: string;
 }
 
 export const MOMENTS: MomentItem[] = [
@@ -233,6 +245,8 @@ export const MOMENTS: MomentItem[] = [
     bg: '#7A0E2E',
     ink: '#FFF4E6',
     accent: '#F2A93B',
+    imageUrl: '/src/assets/images/moment_owambe_pour_1798360284987.jpg',
+    imageAlt: 'Crystal glass overflowing with sparkling deep ruby hibiscus zobo over ice with condensation droplets',
   },
   {
     id: 'study',
@@ -260,6 +274,8 @@ export const MOMENTS: MomentItem[] = [
     bg: '#D7193F',
     ink: '#FFF4E6',
     accent: '#FFF4E6',
+    imageUrl: '/src/assets/images/moment_sunday_rice_1798360285054.jpg',
+    imageAlt: 'Nigerian smoky jollof rice and caramelized fried plantain beside a chilled glass of sparkling hibiscus drink',
   },
 ];
 

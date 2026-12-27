@@ -1,6 +1,32 @@
+import { useState } from 'react';
 import { motion } from 'framer-motion';
-import { MOMENTS } from '../data/brand';
+import { MOMENTS, type MomentItem } from '../data/brand';
 import { MomentVisual } from './MomentSvgs';
+
+function MomentCardMedia({ moment }: { moment: MomentItem }) {
+  const [failed, setFailed] = useState(false);
+
+  if (moment.imageUrl && !failed) {
+    return (
+      <div className="w-full sm:w-[230px] lg:w-[260px] shrink-0 aspect-[4/5] rounded-xl overflow-hidden bg-[#1A0A0F]/20 self-end">
+        <img
+          src={moment.imageUrl}
+          alt={moment.imageAlt ?? moment.title}
+          loading="lazy"
+          referrerPolicy="no-referrer"
+          onError={() => setFailed(true)}
+          className="w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.045]"
+        />
+      </div>
+    );
+  }
+
+  return (
+    <div className="mt-6 w-full max-w-[300px] self-end -mb-3 -mr-2 transition-transform duration-500 ease-out group-hover:scale-[1.035]">
+      <MomentVisual id={moment.id} />
+    </div>
+  );
+}
 
 export function MomentsSection() {
   return (
@@ -28,13 +54,11 @@ export function MomentsSection() {
           </p>
         </div>
 
-        {/* Asymmetric editorial poster grid */}
+        {/* Asymmetric editorial poster grid combining 4:5 food photography & graphic posters */}
         <div className="grid grid-cols-1 md:grid-cols-12 gap-5 sm:gap-6">
           {MOMENTS.map((moment, idx) => {
-            const spanClass =
-              idx === 0 || idx === 3
-                ? 'md:col-span-7'
-                : 'md:col-span-5';
+            const isPhotoFeature = Boolean(moment.imageUrl);
+            const spanClass = isPhotoFeature ? 'md:col-span-7' : 'md:col-span-5';
             return (
               <motion.article
                 key={moment.id}
@@ -47,16 +71,20 @@ export function MomentsSection() {
                   ease: [0.22, 1, 0.36, 1],
                 }}
                 style={{ backgroundColor: moment.bg, color: moment.ink }}
-                className={`${spanClass} group rounded-2xl overflow-hidden flex flex-col justify-between min-h-[340px] sm:min-h-[380px] p-7 sm:p-9 relative transition-transform duration-300 hover:-translate-y-1`}
+                className={`${spanClass} group rounded-2xl overflow-hidden ${
+                  isPhotoFeature
+                    ? 'flex flex-col sm:flex-row sm:items-stretch justify-between gap-6'
+                    : 'flex flex-col justify-between'
+                } min-h-[340px] sm:min-h-[380px] p-7 sm:p-8 lg:p-9 relative transition-transform duration-300 hover:-translate-y-1`}
               >
-                <div className="relative z-10 max-w-[34ch]">
+                <div className="relative z-10 flex flex-col justify-start max-w-[34ch]">
                   <p
                     className="text-xs font-medium mb-2.5 opacity-85"
                     style={{ color: moment.accent }}
                   >
                     {moment.kicker}
                   </p>
-                  <h3 className="font-display font-bold text-3xl sm:text-4xl lg:text-[2.7rem] leading-[1.04] tracking-tight">
+                  <h3 className="font-display font-bold text-3xl sm:text-4xl lg:text-[2.65rem] leading-[1.04] tracking-tight">
                     {moment.title}
                   </h3>
                   <p className="mt-3.5 text-sm sm:text-base leading-relaxed opacity-86">
@@ -64,9 +92,7 @@ export function MomentsSection() {
                   </p>
                 </div>
 
-                <div className="mt-6 w-full max-w-[320px] self-end -mb-3 -mr-2 transition-transform duration-500 ease-out group-hover:scale-[1.035]">
-                  <MomentVisual id={moment.id} />
-                </div>
+                <MomentCardMedia moment={moment} />
               </motion.article>
             );
           })}

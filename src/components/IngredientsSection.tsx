@@ -1,6 +1,32 @@
+import { useState } from 'react';
 import { motion } from 'framer-motion';
-import { INGREDIENTS } from '../data/brand';
+import { INGREDIENTS, type IngredientItem } from '../data/brand';
 import { IngredientSvg } from './IngredientSvgs';
+
+function IngredientPhoto({ item }: { item: IngredientItem }) {
+  const [failed, setFailed] = useState(false);
+
+  if (failed) {
+    return (
+      <div className="w-full aspect-[4/5] rounded-2xl bg-[#1A0A0F]/5 flex items-center justify-center p-6">
+        <IngredientSvg id={item.id} className="w-full max-w-[210px] h-auto" />
+      </div>
+    );
+  }
+
+  return (
+    <div className="relative w-full aspect-[4/5] rounded-2xl overflow-hidden bg-[#1A0A0F]/6">
+      <img
+        src={item.imageUrl}
+        alt={item.imageAlt}
+        loading="lazy"
+        referrerPolicy="no-referrer"
+        onError={() => setFailed(true)}
+        className="w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.04]"
+      />
+    </div>
+  );
+}
 
 export function IngredientsSection() {
   return (
@@ -31,27 +57,25 @@ export function IngredientsSection() {
           </div>
         </div>
 
-        {/* Staggered asymmetric editorial botanical spread */}
+        {/* Staggered asymmetric editorial photography spread */}
         <div className="mt-14 sm:mt-20 grid grid-cols-1 md:grid-cols-2 gap-x-10 lg:gap-x-16 gap-y-16 lg:gap-y-24">
           {INGREDIENTS.map((item, idx) => (
             <motion.article
               key={item.id}
               initial={{ opacity: 0, y: 26 }}
               whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, amount: 0.25 }}
+              viewport={{ once: true, amount: 0.2 }}
               transition={{
                 duration: 0.62,
                 delay: idx % 2 === 0 ? 0 : 0.1,
                 ease: [0.22, 1, 0.36, 1],
               }}
               className={`group grid grid-cols-1 sm:grid-cols-12 gap-6 sm:gap-8 items-center pb-12 border-b border-[#1A0A0F]/12 ${
-                idx % 2 === 1 ? 'md:mt-14' : ''
+                idx % 2 === 1 ? 'md:mt-16' : ''
               }`}
             >
-              <div className="sm:col-span-5 flex items-center justify-center sm:justify-start">
-                <div className="w-[190px] sm:w-full max-w-[230px] transition-transform duration-500 ease-out group-hover:-translate-y-1.5 group-hover:rotate-1">
-                  <IngredientSvg id={item.id} className="w-full h-auto" />
-                </div>
+              <div className="sm:col-span-5">
+                <IngredientPhoto item={item} />
               </div>
 
               <div className="sm:col-span-7 flex flex-col">
