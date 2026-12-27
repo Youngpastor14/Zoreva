@@ -116,6 +116,8 @@ export interface StoryChapter {
   bg: string;
   ink: string;
   accent: string;
+  imageUrl?: string;
+  imageAlt?: string;
 }
 
 export const STORY_CHAPTERS: StoryChapter[] = [
@@ -123,11 +125,13 @@ export const STORY_CHAPTERS: StoryChapter[] = [
     index: '01',
     label: 'The calyx',
     title: 'Starts in the sun, deep in the north.',
-    body: 'Every can begins with dried red hibiscus calyces — the leathery crimson petals you already know from market sacks and kitchen cupboards.',
+    body: 'Every can begins with dried red hibiscus calyces, the leathery crimson petals you already know from market sacks and kitchen cupboards.',
     detail: 'Picked dry. Sorted by hand. Deep colour before water ever touches it.',
     bg: '#7A0E2E',
     ink: '#FFF4E6',
     accent: '#F2A93B',
+    imageUrl: '/src/assets/images/ingredient_hibiscus_1798360282534.jpg',
+    imageAlt: 'Sun-dried crimson hibiscus calyces piled on warm cream linen',
   },
   {
     index: '02',
@@ -138,6 +142,8 @@ export const STORY_CHAPTERS: StoryChapter[] = [
     bg: '#D7193F',
     ink: '#FFF4E6',
     accent: '#FFF4E6',
+    imageUrl: '/src/assets/images/moment_owambe_pour_1798360284987.jpg',
+    imageAlt: 'Deep ruby steeped hibiscus drink glowing in warm sunlight inside a crystal glass over ice',
   },
   {
     index: '03',
@@ -148,6 +154,8 @@ export const STORY_CHAPTERS: StoryChapter[] = [
     bg: '#F2A93B',
     ink: '#1A0A0F',
     accent: '#7A0E2E',
+    imageUrl: '/src/assets/images/ingredient_ginger_1798360282941.jpg',
+    imageAlt: 'Fresh organic ginger root and glistening sliced ginger coins against a deep crimson backdrop',
   },
   {
     index: '04',
@@ -193,7 +201,7 @@ export const INGREDIENTS: IngredientItem[] = [
     localName: 'Ata-ile · Citta',
     role: 'Warmth & kick',
     description:
-      'Fresh ginger root gives ZOREVA its backbone — a clean peppery tingle that wakes up the hibiscus without taking over the whole glass.',
+      'Fresh ginger root gives ZOREVA its backbone. A clean peppery tingle that wakes up the hibiscus without taking over the whole glass.',
     accentColor: '#9E5808',
     imageUrl: '/src/assets/images/ingredient_ginger_1798360282941.jpg',
     imageAlt: 'Fresh organic ginger root and glistening sliced ginger coins on dark stone with deep crimson backdrop',
@@ -217,7 +225,7 @@ export const INGREDIENTS: IngredientItem[] = [
     localName: 'Kanafuru',
     role: 'Aroma & finish',
     description:
-      'Whole flower buds steeped lightly for that unmistakable warm spice on the nose — the tiny detail that makes it taste like home.',
+      'Whole flower buds steeped lightly for that unmistakable warm spice on the nose, the tiny detail that makes it taste like home.',
     accentColor: '#7A0E2E',
     imageUrl: '/src/assets/images/ingredient_cloves_1798360284479.jpg',
     imageAlt: 'Whole dried dark mahogany cloves scattered on handmade cream ceramic plate',
@@ -290,7 +298,7 @@ export const FAQS: FaqItem[] = [
     id: 'what-is-it',
     question: 'So is ZOREVA just bottled zobo?',
     answer:
-      'Think of it as zobo grown up and chilled down. Same hibiscus petals, ginger, pineapple, and cloves you know — brewed properly, dialled in for balance, lightly carbonated, and sealed in a sleek 330ml can so the fizz stays sharp until you crack it.',
+      'Think of it as zobo grown up and chilled down. Same hibiscus petals, ginger, pineapple, and cloves you know. Brewed properly, dialled in for balance, lightly carbonated, and sealed in a sleek 330ml can so the fizz stays sharp until you crack it.',
   },
   {
     id: 'when-launch',
@@ -302,13 +310,13 @@ export const FAQS: FaqItem[] = [
     id: 'where-first',
     question: 'Which cities are getting it first?',
     answer:
-      'Lagos leads the first drop, followed closely by Abuja, Port Harcourt, and Ibadan. Add your city in the form below — it helps us plan where to roll the cold vans next.',
+      'Lagos leads the first drop, followed closely by Abuja, Port Harcourt, and Ibadan. Add your city in the form below. It helps us plan where to roll the cold vans next.',
   },
   {
     id: 'alcohol',
     question: 'Is there any alcohol in ZOREVA?',
     answer:
-      'None at all. ZOREVA is completely non-alcoholic, built so everyone at the table — from Sunday lunch to the dance floor — can crack one cold.',
+      'None at all. ZOREVA is completely non-alcoholic, built so everyone at the table, from Sunday lunch to the dance floor, can crack one cold.',
   },
   {
     id: 'how-to-serve',
@@ -320,7 +328,7 @@ export const FAQS: FaqItem[] = [
     id: 'waitlist-data',
     question: 'What happens when I join this launch list?',
     answer:
-      'Right now, this preview form is purely a front-end experience — it validates your details and celebrates your spot without sending or storing your personal information anywhere.',
+      'Right now, this preview form is purely a front-end experience. It validates your details and celebrates your spot without sending or storing your personal information anywhere.',
   },
 ];
 

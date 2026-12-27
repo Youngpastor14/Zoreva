@@ -80,13 +80,15 @@ function drawHibiscusBloom(
  */
 export function createCanLabelTexture(
   flavour: FlavourConfig,
-  maxAnisotropy = 8
+  maxAnisotropy = 16
 ): THREE.CanvasTexture {
   const width = 2048;
   const height = 1024;
+  // Render at 2x (4096x2048) for razor-sharp serif edges across curved aluminum
+  const scaleFactor = 2;
   const canvas = document.createElement('canvas');
-  canvas.width = width;
-  canvas.height = height;
+  canvas.width = width * scaleFactor;
+  canvas.height = height * scaleFactor;
   const ctx = canvas.getContext('2d');
 
   if (!ctx) {
@@ -94,6 +96,10 @@ export function createCanLabelTexture(
     fallback.colorSpace = THREE.SRGBColorSpace;
     return fallback;
   }
+
+  ctx.scale(scaleFactor, scaleFactor);
+  ctx.imageSmoothingEnabled = true;
+  ctx.imageSmoothingQuality = 'high';
 
   const { labelBg, labelBand, labelText, labelSub } = flavour.theme;
 
@@ -272,20 +278,13 @@ export function createCanLabelTexture(
   ctx.font = '500 16px "Inter", sans-serif';
   ctx.fillText('330ML SPARKLING HIBISCUS', rightPanelX, 566);
 
-  // Subtle lithographic ink micro-texture (zero distracting dots)
-  ctx.globalAlpha = 0.024;
-  for (let i = 0; i < 3600; i++) {
-    const nx = (i * 197.3) % width;
-    const ny = (i * 353.7) % height;
-    ctx.fillStyle = i % 2 === 0 ? '#FFF4E6' : '#1A0A0F';
-    ctx.fillRect(nx, ny, 2, 1);
-  }
-  ctx.globalAlpha = 1;
-
   const texture = new THREE.CanvasTexture(canvas);
   texture.colorSpace = THREE.SRGBColorSpace;
   texture.wrapS = THREE.RepeatWrapping;
   texture.wrapT = THREE.ClampToEdgeWrapping;
+  texture.generateMipmaps = true;
+  texture.minFilter = THREE.LinearMipmapLinearFilter;
+  texture.magFilter = THREE.LinearFilter;
   texture.anisotropy = Math.min(16, maxAnisotropy);
   texture.needsUpdate = true;
 

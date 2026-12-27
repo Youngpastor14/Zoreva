@@ -1,34 +1,54 @@
-import { useState } from 'react';
-import { motion } from 'framer-motion';
+import { useRef, useState } from 'react';
+import { motion, useScroll, useTransform } from 'framer-motion';
 import { INGREDIENTS, type IngredientItem } from '../data/brand';
-import { IngredientSvg } from './IngredientSvgs';
 
-function IngredientPhoto({ item }: { item: IngredientItem }) {
+function IngredientPhoto({
+  item,
+  reducedMotion,
+}: {
+  item: IngredientItem;
+  reducedMotion: boolean;
+}) {
   const [failed, setFailed] = useState(false);
+  const frameRef = useRef<HTMLDivElement>(null);
+  const { scrollYProgress } = useScroll({
+    target: frameRef,
+    offset: ['start end', 'end start'],
+  });
+  const y = useTransform(scrollYProgress, [0, 1], reducedMotion ? [0, 0] : [-14, 14]);
 
   if (failed) {
     return (
-      <div className="w-full aspect-[4/5] rounded-2xl bg-[#1A0A0F]/5 flex items-center justify-center p-6">
-        <IngredientSvg id={item.id} className="w-full max-w-[210px] h-auto" />
+      <div className="w-full aspect-[4/5] rounded-2xl bg-[#1A0A0F]/8 flex items-center justify-center p-6 text-center">
+        <span className="font-display text-xl text-[#1A0A0F]/70">{item.name}</span>
       </div>
     );
   }
 
   return (
-    <div className="relative w-full aspect-[4/5] rounded-2xl overflow-hidden bg-[#1A0A0F]/6">
-      <img
+    <div
+      ref={frameRef}
+      className="relative w-full aspect-[4/5] rounded-2xl overflow-hidden bg-[#1A0A0F]/6"
+    >
+      <motion.img
         src={item.imageUrl}
         alt={item.imageAlt}
         loading="lazy"
+        decoding="async"
         referrerPolicy="no-referrer"
+        style={{ y, scale: 1.07 }}
         onError={() => setFailed(true)}
-        className="w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.04]"
+        className="w-full h-full object-cover object-center transition-transform duration-700 ease-out group-hover:scale-[1.1]"
       />
     </div>
   );
 }
 
-export function IngredientsSection() {
+export function IngredientsSection({
+  reducedMotion = false,
+}: {
+  reducedMotion?: boolean;
+}) {
   return (
     <section
       id="ingredients"
@@ -36,7 +56,6 @@ export function IngredientsSection() {
       className="bg-[#FFF4E6] text-[#1A0A0F] py-24 sm:py-32 lg:py-36"
     >
       <div className="mx-auto max-w-[1440px] px-5 sm:px-8 lg:px-12">
-        {/* Asymmetric editorial section header */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-12 items-end pb-14 sm:pb-18 border-b border-[#1A0A0F]/14">
           <div className="lg:col-span-7">
             <p className="text-xs sm:text-sm font-medium theme-text-deep mb-3">
@@ -57,16 +76,15 @@ export function IngredientsSection() {
           </div>
         </div>
 
-        {/* Staggered asymmetric editorial photography spread */}
         <div className="mt-14 sm:mt-20 grid grid-cols-1 md:grid-cols-2 gap-x-10 lg:gap-x-16 gap-y-16 lg:gap-y-24">
           {INGREDIENTS.map((item, idx) => (
             <motion.article
               key={item.id}
-              initial={{ opacity: 0, y: 26 }}
+              initial={{ opacity: 0, y: 24 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, amount: 0.2 }}
               transition={{
-                duration: 0.62,
+                duration: 0.7,
                 delay: idx % 2 === 0 ? 0 : 0.1,
                 ease: [0.22, 1, 0.36, 1],
               }}
@@ -75,7 +93,7 @@ export function IngredientsSection() {
               }`}
             >
               <div className="sm:col-span-5">
-                <IngredientPhoto item={item} />
+                <IngredientPhoto item={item} reducedMotion={reducedMotion} />
               </div>
 
               <div className="sm:col-span-7 flex flex-col">

@@ -82,7 +82,7 @@ body {
   transition: border-color var(--z-transition);
 }
 
-/* Subtle editorial paper grain overlay — compositor friendly */
+/* Subtle editorial paper grain overlay, compositor friendly */
 .grain-overlay {
   position: fixed;
   inset: 0;

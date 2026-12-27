@@ -138,7 +138,7 @@ export function HeroSection({ activeFlavour, reducedMotion }: HeroSectionProps) 
             transition={{ duration: 0.6, delay: 0.24, ease: [0.22, 1, 0.36, 1] }}
             className="hidden sm:block mt-5 lg:mt-7 max-w-[44ch] text-base lg:text-lg leading-relaxed text-[#FFF4E6]/86"
           >
-            The deep crimson hibiscus brew Nigeria already loves — warmed with ginger,
+            The deep crimson hibiscus brew Nigeria already loves, warmed with ginger,
             lifted with pineapple and clove, chilled hard, and sparked inside a crisp 330ml can.
           </motion.p>
 

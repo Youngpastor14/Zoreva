@@ -112,7 +112,7 @@ export function LaunchFormSection({ activeFlavour }: { activeFlavour: FlavourCon
             </h2>
             <p className="mt-6 text-base sm:text-lg leading-relaxed text-[#FFF4E6]/84 max-w-[40ch]">
               No spam, no noisy newsletters. Just one clean heads-up when the first cold
-              cans land in your city — starting with {activeFlavour.name}.
+              cans land in your city, starting with {activeFlavour.name}.
             </p>
             <p className="mt-6 text-xs leading-relaxed text-[#FFF4E6]/62 max-w-[40ch]">
               Preview note: this launch form runs entirely in your browser and does not
@@ -179,7 +179,7 @@ export function LaunchFormSection({ activeFlavour }: { activeFlavour: FlavourCon
                     </p>
 
                     <p className="mt-5 text-xs text-[#1A0A0F]/56">
-                      Demo confirmation — nothing was transmitted or saved.
+                      Demo confirmation. Nothing was transmitted or saved.
                     </p>
 
                     <button

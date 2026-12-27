@@ -57,8 +57,11 @@ export default function App() {
             reducedMotion={reducedMotion}
           />
           <BrandLineSection reducedMotion={reducedMotion} />
-          <StorySection reducedMotion={reducedMotion} />
-          <IngredientsSection />
+          <StorySection
+            activeFlavour={activeFlavour}
+            reducedMotion={reducedMotion}
+          />
+          <IngredientsSection reducedMotion={reducedMotion} />
           <FlavoursSection
             activeFlavour={activeFlavour}
             onSelectFlavour={setFlavourId}
